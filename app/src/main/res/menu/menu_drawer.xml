@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:title="Inicio (Panel Principal)" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:title="Mi Perfil" />
+    <item
+        android:id="@+id/nav_historial_muestras"
+        android:title="Historial de Muestras" />
+    <item
+        android:id="@+id/nav_registro_manual"
+        android:title="Registro Manual (Plan B)" />
+    <item
+        android:id="@+id/nav_bitacora"
+        android:title="Bitácora del medidor" />
+    <item
+        android:id="@+id/nav_agregar_boleta"
+        android:title="Agregar Nueva Boleta" />
+    <item
+        android:id="@+id/nav_config_arduino"
+        android:title="Configurar Arduino (SMS)" />
+    <item
+        android:id="@+id/nav_cerrar_sesion"
+        android:title="Cerrar Sesión" />
+</menu>

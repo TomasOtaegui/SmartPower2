@@ -1,0 +1,45 @@
+<resources>
+    <string name="bitacora_titulo">Bitácora del medidor</string>
+    <string name="bitacora_descripcion">Guarda revisiones y observaciones en este teléfono, incluso sin Internet. Estas lecturas no modifican tus consumos facturados.</string>
+    <string name="bitacora_nueva">Nueva lectura</string>
+    <string name="bitacora_vacia">Todavía no hay lecturas locales. Registra tu primera revisión del medidor.</string>
+    <plurals name="bitacora_cantidad">
+        <item quantity="one">%1$d registro guardado en este teléfono</item>
+        <item quantity="other">%1$d registros guardados en este teléfono</item>
+    </plurals>
+    <string name="bitacora_editar">Editar lectura</string>
+    <string name="bitacora_fecha">Fecha: %1$s</string>
+    <string name="bitacora_hora">Hora: %1$s</string>
+    <string name="bitacora_lectura_hint">Lectura del medidor (kWh)</string>
+    <string name="bitacora_observacion_hint">Observación (opcional)</string>
+    <string name="bitacora_ubicacion_titulo">Ubicación de la lectura</string>
+    <string name="bitacora_ubicacion_ayuda">Cuando estés junto al medidor, registra la ubicación del teléfono. Puedes guardar la lectura sin ubicación y agregarla después.</string>
+    <string name="bitacora_sin_ubicacion">Sin ubicación registrada</string>
+    <string name="bitacora_con_ubicacion">Ubicación registrada</string>
+    <string name="bitacora_coordenadas">Latitud: %1$.6f\nLongitud: %2$.6f</string>
+    <string name="bitacora_capturar">Registrar ubicación actual</string>
+    <string name="bitacora_quitar_ubicacion">Quitar ubicación</string>
+    <string name="bitacora_buscando">Buscando ubicación…</string>
+    <string name="bitacora_cargando">Cargando lecturas</string>
+    <string name="bitacora_mapa_descripcion">Mapa de la ubicación registrada</string>
+    <string name="bitacora_permiso_denegado">No se concedió acceso a la ubicación. Puedes guardar la lectura sin ella. Si bloqueaste el permiso, habilítalo en los ajustes de la aplicación.</string>
+    <string name="bitacora_gps_apagado">La ubicación está desactivada. Actívala en el teléfono y vuelve a intentarlo.</string>
+    <string name="bitacora_sin_senal">No se obtuvo una ubicación. Inténtalo cerca de una ventana o al aire libre; también puedes guardar sin ubicación.</string>
+    <string name="bitacora_busqueda_cancelada">Búsqueda de ubicación cancelada. Puedes volver a intentarlo.</string>
+    <string name="bitacora_guardar">Guardar lectura</string>
+    <string name="bitacora_cancelar">Cancelar</string>
+    <string name="bitacora_accion_editar">Editar</string>
+    <string name="bitacora_accion_mapa">Ver mapa</string>
+    <string name="bitacora_accion_eliminar">Eliminar</string>
+    <string name="bitacora_eliminar_titulo">¿Eliminar esta lectura?</string>
+    <string name="bitacora_eliminar_mensaje">Se eliminará esta revisión de la bitácora del teléfono. Tus boletas y consumos confirmados se conservarán.</string>
+    <string name="bitacora_eliminada">Lectura eliminada</string>
+    <string name="bitacora_guardada">Lectura guardada en el teléfono</string>
+    <string name="bitacora_no_disponible">El registro ya no está disponible</string>
+    <string name="bitacora_mapa_titulo">Ubicación del medidor</string>
+    <string name="bitacora_mapa_ayuda">El mapa necesita Internet. Las coordenadas de la lectura se conservan en este teléfono.</string>
+    <string name="bitacora_abrir_mapa">Abrir en otra aplicación</string>
+    <string name="bitacora_sin_app_mapa">No hay una aplicación disponible para abrir esta ubicación</string>
+    <string name="bitacora_mapa_error">No se pudo cargar el mapa. Las coordenadas siguen disponibles.</string>
+    <string name="bitacora_volver">Volver</string>
+</resources>

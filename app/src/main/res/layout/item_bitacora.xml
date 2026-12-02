@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+    app:cardCornerRadius="12dp" app:cardElevation="1dp" app:cardBackgroundColor="#FFFFFF"
+    app:strokeWidth="1dp" app:strokeColor="#CFD8DC">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/tvLecturaLocal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="22sp"
+            android:textStyle="bold" android:textColor="#1565C0" />
+        <TextView android:id="@+id/tvFechaLocal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#455A64" />
+        <TextView android:id="@+id/tvObservacionLocal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#212121" />
+        <TextView android:id="@+id/tvUbicacionLocal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#455A64" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnEditarLocal" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minWidth="0dp" android:textSize="12sp" android:text="@string/bitacora_accion_editar" />
+            <Button android:id="@+id/btnMapaLocal" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginHorizontal="6dp" android:minWidth="0dp" android:textSize="12sp"
+                android:text="@string/bitacora_accion_mapa" />
+            <Button android:id="@+id/btnEliminarLocal" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minWidth="0dp" android:textSize="12sp" android:text="@string/bitacora_accion_eliminar" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

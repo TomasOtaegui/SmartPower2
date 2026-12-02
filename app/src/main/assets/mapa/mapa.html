@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src https://tile.openstreetmap.org data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="leaflet.css">
+  <style>
+    html,body,#mapa {height:100%;margin:0;background:#e4ecef;font-family:sans-serif}
+    #estado {position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:white;color:#334155;padding:8px 12px;border-radius:8px;font-size:13px;max-width:70%;box-shadow:0 2px 8px #0002}
+    .leaflet-control-attribution {font-size:11px}
+  </style>
+  <script src="leaflet.js"></script>
+</head>
+<body>
+  <div id="mapa" role="region" aria-label="Ubicación de la lectura del medidor"></div>
+  <div id="estado" role="status">Cargando mapa…</div>
+  <script>
+    const punto = [__LAT__, __LON__];
+    const mapa = L.map('mapa').setView(punto, 17);
+    mapa.attributionControl.setPrefix(false);
+    const estado = document.getElementById('estado');
+    let cargadas = 0;
+    const capa = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    });
+    capa.on('tileload', function () { cargadas++; estado.style.display = 'none'; });
+    capa.on('tileerror', function () {
+      if (cargadas === 0) { estado.textContent = 'No se pudo cargar el mapa. Revisa tu conexión a Internet.'; estado.style.display = 'block'; }
+    });
+    capa.addTo(mapa);
+    L.circleMarker(punto, {radius:10,color:'#ffffff',weight:3,fillColor:'#1565c0',fillOpacity:1})
+      .addTo(mapa).bindTooltip('Lectura del medidor', {permanent:true,direction:'top',offset:[0,-12]});
+    setTimeout(function () {
+      if (cargadas === 0) { estado.textContent = 'Mapa no disponible. Las coordenadas siguen guardadas.'; estado.style.display = 'block'; }
+    }, 15000);
+    window.smartPowerMapa = {mapa:mapa, punto:punto, tilesCargadas:function () {return cargadas;}};
+  </script>
+</body>
+</html>

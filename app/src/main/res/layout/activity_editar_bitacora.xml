@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:fitsSystemWindows="true">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="#1565C0" app:titleTextColor="#FFFFFF" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/bitacora_descripcion" android:textColor="#455A64"
+                android:layout_marginBottom="16dp" />
+            <Button android:id="@+id/btnFechaLocal" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@+id/btnHoraLocal" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:hint="@string/bitacora_lectura_hint">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etLecturaLocal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" android:maxLength="24" android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="@string/bitacora_observacion_hint" app:counterEnabled="true" app:counterMaxLength="1000">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etObservacionLocal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textCapSentences|textMultiLine" android:minLines="2" android:maxLength="1000" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:text="@string/bitacora_ubicacion_titulo"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="#1565C0" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/bitacora_ubicacion_ayuda" android:textColor="#455A64" />
+            <TextView android:id="@+id/tvCoordenadasLocal" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="@string/bitacora_sin_ubicacion" android:textColor="#212121"
+                android:accessibilityLiveRegion="polite" android:textIsSelectable="true" />
+            <ProgressBar android:id="@+id/progresoUbicacion" android:layout_width="32dp"
+                android:layout_height="32dp" android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp" android:visibility="gone" android:contentDescription="@string/bitacora_buscando" />
+            <Button android:id="@+id/btnCapturarUbicacion" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="@string/bitacora_capturar" />
+            <Button android:id="@+id/btnQuitarUbicacion" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/bitacora_quitar_ubicacion" android:visibility="gone" />
+            <Button android:id="@+id/btnGuardarLectura" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/bitacora_guardar" />
+            <Button android:id="@+id/btnCancelarLectura" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bitacora_cancelar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
