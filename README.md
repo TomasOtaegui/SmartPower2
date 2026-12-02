@@ -1,99 +1,135 @@
-[readme_aplicaci_n_android_smartpower.md](https://github.com/user-attachments/files/35717492/readme_aplicaci_n_android_smartpower.md)
-# ⚡ SmartPower — App Android de Monitoreo Eléctrico IoT
+[readme_aplicaci_n_android_smartpower (1).md](https://github.com/user-attachments/files/35719074/readme_aplicaci_n_android_smartpower.1.md)
+# ⚡ SmartPower — Aplicación Android de Monitoreo Eléctrico
 
-**SmartPower** es una aplicación móvil desarrollada para Android que permite a los hogares monitorear su consumo eléctrico en **pesos chilenos ($ CLP)**, gestionar sus boletas de luz, llevar un historial detallado de lecturas y recibir alertas ante cortes de suministro o desconexión del dispositivo IoT.
+**SmartPower** es una aplicación móvil nativa para Android (Java) orientada a resolver la falta de visibilidad del consumo eléctrico domiciliario en hogares chilenos. Permite registrar boletas reales, calcular automáticamente la tarifa sectorial (`$/kWh`), visualizar costos estimados en pesos chilenos (`$ CLP`), llevar una bitácora local offline con coordenadas GPS y visualizar la ubicación del medidor en un mapa interactivo.
 
-Proyecto desarrollado en el marco de las asignaturas **Proyectos Colaborativos de Innovación Regional (PCIR)** e **Internet de las Cosas (IoT)** — *Instituto Profesional Santo Tomás*.
+Proyecto desarrollado en el marco de la asignatura **Programación Android** (en integración con **Proyectos Colaborativos de Innovación Regional** e **Internet de las Cosas**) — *Instituto Profesional Santo Tomás*.
 
 ---
 
-## 🚀 Funcionalidades Principales
+## 📋 Resumen de Funcionalidades
 
-### 🆕 Últimas Mejoras Implementadas *(por Jorge Barrientos)*
-* **📍 Ubicación GPS y Vista GPS/Mapa:** Captura de coordenadas geográficas del dispositivo/vivienda y visualización interactiva en una vista dedicada de mapa.
-* **🗄️ Persistencia Local con SQLite:** Base de datos local integrada en el teléfono para almacenamiento rápido, consulta offline y respaldo de registros.
-* **🔄 Implementación de CRUD Completo:** Operaciones completas de **C**reación, **L**ectura, **A**ctualización y **E**liminación de registros directamente desde la aplicación.
-* **🧩 Integración de Nuevo Framework:** Incorporación de `[Nombre del Framework]` para potenciar la arquitectura y los componentes de la app.
+### 🆕 Módulos Recientes (Implementados por Jorge Barrientos)
+* **🗄️ Bitácora Local Offline con SQLite (`BitacoraActivity`, `BitacoraDbHelper`, `BitacoraRepository`):** CRUD completo (Crear, Consultar, Actualizar y Eliminar) de revisiones y lecturas locales del medidor, con persistencia garantizada sin conexión a Internet y sin alterar los consumos facturados.
+* **📍 Geolocalización GPS y Mapa Integrado (`MapaLecturaActivity`, `MapaBitacora`):** Captura de latitud y longitud del dispositivo junto a cada lectura y visualización interactiva mediante el framework **Leaflet** (`leaflet.js`) sobre mosaicos de **OpenStreetMap** dentro de un `WebView` con interceptación local segura (`smartpower.local`).
+* **🏗️ Arquitectura Desacoplada:** Incorporación de `EditarBitacoraViewModel`, `BitacoraRepository` y `BitacoraSesion` para separar la lógica de datos y proteger el hilo principal.
 
 ### 📱 Módulos Base Consolidados
-* **🔐 Autenticación y Nube (Firebase):** Inicio de sesión y gestión de cuentas con **Firebase Authentication**, más sincronización en tiempo real de perfiles, boletas y consumos en **Cloud Firestore**.
-* **📊 Panel Principal (`MainActivity`):**
-  * Visualización del costo estimado en **$ CLP** y consumo en **kWh**.
-  * Pestañas de consulta por periodo: **Diario**, **Semanal**, **Mensual** y **Anual**.
-  * Tarifa sectorial automática (`$/kWh`) y registro de la última lectura del medidor.
-  * Tablas de *Evolución de Transporte de Electricidad* y *Detalle de Boletas* (Arriendo, Administración y Total).
-* **🧾 Registro de Boletas (`BoletaActivity`):** Ingreso de lecturas anterior/actual, fecha y hora, cargos base y otros cargos dinámicos, cálculo automático de tarifa `$/kWh` y captura de foto de respaldo almacenada localmente.
-* **📜 Historial de Muestras y Registro Manual (`HistorialMuestrasActivity`):** Listado cronológico de consumos con distinción de origen (`ARDUINO` / `MANUAL`) e ingreso manual directo desde el medidor domiciliario.
-* **👤 Perfil de Usuario (`PerfilActivity`):** Edición de datos personales (nombre, dirección, teléfono) en Firestore y cambio seguro de contraseña en Firebase Auth.
-* **🔌 Configuración IoT / Arduino (`ConfigArduinoActivity` y `AlertaConexionReceiver`):** Registro del dispositivo, alertas programadas ante falta de respuesta (`AlarmManager`) y compilación limpia sin permisos SMS restringidos para evitar bloqueos de **Google Play Protect**.
-* **🎨 Interfaz Unificada (`MenuHelper`):** Menú lateral desplegable transversal en todas las pantallas principales y diseño con tarjetas Material y márgenes consistentes (`20dp`).
+* **🔐 Autenticación (`LoginActivity`, `PerfilInicialActivity`):** Registro, inicio y cierre de sesión mediante **Firebase Authentication**.
+* **📊 Panel Principal (`MainActivity`):** Visualización de costo estimado en `$ CLP`, tarifa del sector (`$/kWh`), última lectura, pestañas por periodo (*Diario*, *Semanal*, *Mensual*, *Anual*), tabla de *Evolución de Transporte de Electricidad* y *Detalle de Boletas* desde **Cloud Firestore**.
+* **🧾 Gestión de Boletas (`BoletaActivity`):** Registro de boletas con lecturas anterior/actual, fecha/hora, cargos fijos y dinámicos, cálculo automático de tarifa y captura fotográfica local de respaldo.
+* **📜 Historial y Registro Manual (`HistorialMuestrasActivity`):** Consulta cronológica de consumos e ingreso manual de lecturas.
+* **👤 Perfil de Usuario (`PerfilActivity`):** Edición de datos personales en Firestore y actualización de contraseña en Firebase Auth.
+* **🔌 Configuración IoT / Alertas (`ConfigArduinoActivity`, `AlertaConexionReceiver`):** Registro del dispositivo Arduino/GSM y alertas programadas locales sin permisos SMS restringidos (compatible con Google Play Protect).
+* **🎨 Navegación Transversal (`MenuHelper`):** Menú lateral unificado en todas las pantallas principales.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## 📸 Capturas de Pantalla
 
-| Capa | Tecnología / Herramienta |
+> **Nota:** Guarda tus 4 imágenes dentro de una carpeta llamada `capturas/` en la raíz del repositorio con estos nombres exactos para que GitHub las muestre automáticamente.
+
+| 1. Inicio de Sesión (`LoginActivity`) | 2. Panel Principal (`MainActivity`) |
+| :---: | :---: |
+| ![Inicio de Sesión](capturas/01_login.jpg) | ![Panel Principal](capturas/02_dashboard.jpg) |
+
+| 3. Bitácora Local y GPS (`EditarBitacoraActivity`) | 4. Mapa de Ubicación (`MapaLecturaActivity`) |
+| :---: | :---: |
+| ![Bitácora y GPS](capturas/03_bitacora_gps.jpg) | ![Mapa del Medidor](capturas/04_mapa_lectura.jpg) |
+
+---
+
+## 🛠️ Requisitos de Ejecución y Versiones
+
+| Parámetro | Detalle / Versión |
 | :--- | :--- |
-| **Plataforma Móvil** | Android Nativo (Java / Android Studio) |
-| **Framework Adicional** | `[Nombre del Framework]` |
-| **Base de Datos Remota** | Firebase Authentication & Cloud Firestore |
-| **Base de Datos Local** | SQLite |
-| **Geolocalización** | Servicios GPS de Android + Vista de Mapa |
-| **Hardware IoT Compatible** | Arduino UNO, Sensor no invasivo SCT-013-050 (50A/1V), Módulo GSM SIM800L, Mini UPS (LM2596) |
+| **Lenguaje** | Java (Android Nativo) |
+| **IDE** | Android Studio (probado en emulador Pixel 7) |
+| **Android Gradle Plugin (AGP)** | `[Completar versión en build.gradle, ej. 8.x.x]` |
+| **Compile / Target SDK** | API 36 (probado en emulador API 37.0) |
+| **Min SDK** | `[Completar minSdk en app/build.gradle, ej. API 24 / Android 7.0]` |
+| **JDK** | Java 11 / 17 |
+| **Persistencia Remota** | Firebase Authentication + Cloud Firestore |
+| **Persistencia Local** | SQLite (`SQLiteOpenHelper`) |
+| **Framework de Mapas** | **Leaflet** (`leaflet.js` + OpenStreetMap en `WebView`) |
+
+### Separación de Datos (SQLite vs. Firestore)
+* **SQLite (Local):** Almacena la **Bitácora de lecturas y observaciones** (`RegistroBitacora`) junto con sus coordenadas GPS, permitiendo registrar y consultar revisiones en terreno incluso en Modo Avión o sin cobertura.
+* **Cloud Firestore (Remoto):** Almacena el **perfil del usuario**, **boletas eléctricas facturadas**, **tarifa sectorial** e **historial sincronizado de consumos**, disponibles en la nube al iniciar sesión.
 
 ---
 
-## 📂 Estructura General de Módulos
+## 🔀 Listado de Intents Implementados
+
+### Intents Explícitos (Navegación interna y paso de datos)
+1. **`LoginActivity` → `MainActivity` / `PerfilInicialActivity`:** Redirección tras autenticación exitosa en Firebase.
+2. **`MenuHelper` → `MainActivity` / `BoletaActivity` / `HistorialMuestrasActivity` / `PerfilActivity` / `BitacoraActivity` / `ConfigArduinoActivity`:** Navegación transversal desde el menú lateral.
+3. **`BitacoraActivity` → `EditarBitacoraActivity`:** Apertura del formulario en modo creación o edición enviando el ID del registro vía `Extras`.
+4. **`BitacoraActivity` → `MapaLecturaActivity`:** Transferencia de lectura (`kWh`), fecha/hora y coordenadas (`latitud`, `longitud`) para visualizar el punto en el mapa.
+
+### Intents Implícitos (Interacción con servicios del sistema)
+1. **Abrir ubicación en app externa de mapas (`ACTION_VIEW` con URI `geo:`):** Botón *"Abrir en otra aplicación"* en `MapaLecturaActivity`.
+2. **Captura fotográfica de boleta (`MediaStore.ACTION_IMAGE_CAPTURE`):** Toma de fotografía de respaldo en `BoletaActivity`.
+3. **Selección de imagen desde galería (`ACTION_PICK` / `ACTION_GET_CONTENT`):** Carga de respaldo visual de boleta *(si aplica en `BoletaActivity`)*.
+4. **Compartir / otros intents del sistema:** `[Completar o ajustar según los Intents implícitos adicionales configurados en el proyecto]`.
+
+---
+
+## 📂 Estructura del Proyecto
 
 ```text
 app/src/main/java/com/stt/smartpower/
-├── MainActivity.java               # Panel principal, pestañas y resumen de costos
-├── BoletaActivity.java             # Registro de boletas, cálculo $/kWh y foto local
-├── HistorialMuestrasActivity.java  # Historial completo de lecturas y consumos
-├── PerfilActivity.java             # Gestión de datos del usuario y contraseña
-├── ConfigArduinoActivity.java      # Configuración del dispositivo IoT y alertas
-├── AlertaConexionReceiver.java     # Receptor de alertas programadas (AlarmManager)
-├── MenuHelper.java                 # Navegación lateral unificada entre vistas
-└── [Módulos GPS / Mapa / SQLite / CRUD]
+├── AlertaConexionReceiver.java   # Receptor de alertas programadas (AlarmManager)
+├── BitacoraActivity.java         # Listado y gestión CRUD local (SQLite)
+├── BitacoraDbHelper.java         # Definición de esquema y tablas SQLite
+├── BitacoraRepository.java       # Capa de acceso a datos locales
+├── BitacoraSesion.java           # Gestión de contexto de sesión para bitácora
+├── BoletaActivity.java           # Registro de boletas, cálculo $/kWh y foto
+├── ConfigArduinoActivity.java    # Configuración de dispositivo IoT y alertas
+├── EditarBitacoraActivity.java   # Formulario de creación/edición y captura GPS
+├── EditarBitacoraViewModel.java  # ViewModel para estado de edición
+├── HistorialMuestrasActivity.java# Historial de consumos y muestras
+├── LoginActivity.java            # Inicio de sesión y registro (Firebase Auth)
+├── MainActivity.java             # Panel principal, pestañas y resúmenes
+├── MapaBitacora.java             # Configuración segura de WebView + Leaflet
+├── MapaLecturaActivity.java      # Vista de ubicación del medidor en mapa
+├── MenuHelper.java               # Menú lateral reutilizable en todas las vistas
+├── PerfilActivity.java           # Edición de perfil y cambio de contraseña
+├── PerfilInicialActivity.java    # Configuración inicial tras registro
+└── RegistroBitacora.java         # Modelo de datos para registros de bitácora
 ```
 
 ---
 
-## ⚙️ Instalación y Configuración Local
+## ⚙️ Instalación y Compilación
 
-### Requisitos Previos
-* **Android Studio** (versión reciente recomendada).
-* **JDK 11** o superior.
-* Cuenta de **Firebase** con un proyecto configurado (Authentication + Cloud Firestore).
-
-### Pasos para Ejecutar
 1. **Clonar el repositorio:**
    ```bash
    git clone https://github.com/<tu-usuario>/<nombre-del-repo>.git
    cd <nombre-del-repo>
    ```
 2. **Configurar Firebase:**
-   * Descarga tu archivo `google-services.json` desde la consola de Firebase.
-   * Colócalo dentro de la carpeta `app/` del proyecto.
-3. **Configurar permisos / API Key de Mapa (si aplica):**
-   * Verifica los permisos de ubicación (`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`) en `AndroidManifest.xml` y, en caso de usar Google Maps SDK, agrega tu API Key en `local.properties` o en el manifiesto.
-4. **Compilar y ejecutar:**
-   * Abre el proyecto en Android Studio, sincroniza Gradle y ejecuta la aplicación en un emulador o teléfono Android físico.
+   * Crear un proyecto de pruebas en Firebase Console con **Authentication** (Correo/Contraseña) y **Cloud Firestore** habilitados.
+   * Descargar `google-services.json` y ubicarlo en `app/google-services.json` *(no subir credenciales privadas ni datos personales reales al repositorio)*.
+3. **Compilar o instalar APK:**
+   * Abrir el proyecto en **Android Studio**, sincronizar Gradle y ejecutar en un dispositivo físico o emulador.
+   * Alternativamente, instalar directamente el archivo `.apk` generado en la entrega.
 
 ---
 
-## 🔒 Nota sobre Seguridad y Google Play Protect
+## 🧪 Pasos de Prueba Recomendados
 
-Para garantizar la instalación fluida del archivo `.apk` en dispositivos Android reales sin bloqueos de seguridad, se retiraron los permisos restringidos de telefonía (`READ_SMS`, `RECEIVE_SMS`, `SEND_SMS`). La aplicación opera mediante sincronización en la nube (**Firebase**), almacenamiento local (**SQLite**) y **Registro Manual** integrado.
+1. **Navegación y Autenticación:** Abrir la app, crear o iniciar sesión con una cuenta de prueba en `LoginActivity`, navegar por las vistas desde el menú lateral y verificar el cierre de sesión.
+2. **Validaciones:** Intentar guardar un registro en `EditarBitacoraActivity` o `BoletaActivity` con campos obligatorios vacíos o valores inválidos y verificar los mensajes de error.
+3. **CRUD Local (SQLite Offline):**
+   * Crear un registro en la bitácora (ej. `8000 kWh`), editar su observación y verificar la actualización.
+   * Activar **Modo Avión**, cerrar completamente la app y volver a abrirla para comprobar que los datos persisten localmente.
+   * Eliminar un registro de prueba y confirmar que desaparece del listado.
+4. **GPS y Mapa (Leaflet):** En `EditarBitacoraActivity`, presionar **Registrar ubicación actual**, aceptar el permiso de ubicación, guardar y abrir la vista **Ubicación del medidor** para verificar las coordenadas, el marcador en el mapa y el botón **Abrir en otra aplicación**.
+5. **CRUD Remoto (Firestore) y Seguridad:** Registrar una boleta o lectura en el panel principal, comprobar su reflejo en `MainActivity` y verificar que solo usuarios autenticados puedan acceder a sus datos según las reglas de Firestore.
 
 ---
 
 ## 👥 Equipo de Desarrollo
 
-Proyecto colaborativo desarrollado por el equipo **SmartPower** (IP Santo Tomás):
-* **Jorge Barrientos** — Implementación de GPS/Mapa, SQLite, CRUD y nuevo framework.
-* `[Nombre Integrante 2]`
-* `[Nombre Integrante 3]`
-* `[Nombre Integrante 4]`
-* `[Nombre Integrante 5]`
-* `[Nombre Integrante 6]`
+* **Jorge Barrientos** — Implementación de Bitácora SQLite, CRUD, GPS, Mapa con Leaflet y arquitectura ViewModel/Repository.
