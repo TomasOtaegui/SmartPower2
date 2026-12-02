@@ -131,5 +131,5 @@ app/src/main/java/com/stt/smartpower/
 ---
 
 ## 👥 Equipo de Desarrollo
-
+* **Tomás Otaegui** — Arquitectura base de la aplicación Android, integración de Firebase Authentication y Cloud Firestore, gestión de boletas y cálculo tarifario ($/kWh), panel principal, perfil de usuario, historial y registro manual, unificación UI/UX (MenuHelper), resolución de bloqueo de Google Play Protect, integración IoT (Arduino UNO / SCT-013-050 / SIM800L) y documentación del repositorio.
 * **Jorge Barrientos** — Implementación de Bitácora SQLite, CRUD, GPS, Mapa con Leaflet y arquitectura ViewModel/Repository.
